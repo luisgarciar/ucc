@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 from qiskit.converters import circuit_to_dag, dag_to_circuit
-from qiskit.transpiler.layout import Layout
 from qiskit.transpiler.basepasses import TransformationPass
+from qiskit.transpiler.layout import Layout
 
-from ucc.custom_passes.spectral.hardware.hardware_metric import HardwareMetric
-from ucc.custom_passes.spectral.routing.router import route
-from ucc.custom_passes.spectral.routing.swap_scoring import (
+from spectral_transpiler.hardware.hardware_metric import HardwareMetric
+from spectral_transpiler.routing.router import route
+from spectral_transpiler.routing.swap_scoring import (
     DEFAULT_SPECTRAL_WEIGHT,
 )
 

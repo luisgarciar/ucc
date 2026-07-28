@@ -6,13 +6,13 @@ from qiskit import QuantumCircuit
 from qiskit.quantum_info import Statevector
 from qiskit.transpiler import PassManager
 
-from ucc.custom_passes.spectral.hardware.hardware_metric import HardwareMetric
-from ucc.custom_passes.spectral.layout.layout_pass import SpectralLayoutPass
-from ucc.custom_passes.spectral.routing.routing_pass import SpectralRoutingPass
-from ucc.custom_passes.spectral.pipeline.passes import (
+from spectral_transpiler.hardware.hardware_metric import HardwareMetric
+from spectral_transpiler.layout.layout_pass import SpectralLayoutPass
+from spectral_transpiler.pipeline.passes import (
     build_baseline_pass_manager,
     build_spectral_pass_manager,
 )
+from spectral_transpiler.routing.routing_pass import SpectralRoutingPass
 
 
 def _flatten_tasks(tasks):

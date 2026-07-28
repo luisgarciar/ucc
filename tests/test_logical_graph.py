@@ -6,7 +6,7 @@ import pytest
 from qiskit import QuantumCircuit
 from qiskit.converters import circuit_to_dag
 
-from ucc.custom_passes.spectral.layout.logical_graph import (
+from spectral_transpiler.layout.logical_graph import (
     circuit_to_interaction_graph,
 )
 

@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from ucc.custom_passes.spectral.hardware.hardware_metric import HardwareMetric
-from ucc.custom_passes.spectral.routing.routing_state import RoutingState
+from spectral_transpiler.hardware.hardware_metric import HardwareMetric
+from spectral_transpiler.routing.routing_state import RoutingState
 
 
 def _score_interaction(

@@ -8,7 +8,7 @@ any object exposing ``error`` and ``duration`` attributes can be used.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from math import log1p, isfinite
+from math import isfinite, log1p
 from typing import Protocol, runtime_checkable
 
 

@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 from qiskit_ibm_runtime import QiskitRuntimeService
 
-from ucc.custom_passes.spectral.hardware.hardware_metric import HardwareMetric
+from spectral_transpiler.hardware.hardware_metric import HardwareMetric
 
 
 @dataclass(frozen=True, slots=True)

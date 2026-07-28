@@ -1,6 +1,6 @@
 """Public façade for the spectral compiler pipeline."""
 
-from ucc.custom_passes.spectral import (
+from spectral_transpiler import (
     HardwareMetric,
     SpectralLayoutPass,
     SpectralRoutingPass,

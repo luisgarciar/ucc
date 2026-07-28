@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from ucc.custom_passes.spectral.hardware.hardware_metric import HardwareMetric
-from ucc.custom_passes.spectral.layout.placement import (
+from spectral_transpiler.hardware.hardware_metric import HardwareMetric
+from spectral_transpiler.layout.placement import (
     layout_cost,
     spectral_placement,
 )

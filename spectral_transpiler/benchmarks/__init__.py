@@ -1,14 +1,14 @@
 """Benchmark generators, backend helpers, and measurement utilities."""
 
-from ucc.benchmarks.backends import (
+from spectral_transpiler.benchmarks.backends import (
     IBMBackendSnapshot,
     backend_snapshot,
     hardware_metric_from_backend,
+    list_ibm_backends,
     load_ibm_backend,
     load_runtime_service,
-    list_ibm_backends,
 )
-from ucc.benchmarks.circuits import (
+from spectral_transpiler.benchmarks.circuits import (
     draper_adder_benchmark,
     efficient_su2_benchmark,
     qaoa_ring_benchmark,
@@ -16,28 +16,32 @@ from ucc.benchmarks.circuits import (
     random_benchmark_circuit,
     real_amplitudes_benchmark,
 )
-from ucc.benchmarks.runner import (
+from spectral_transpiler.benchmarks.metrics import (
+    BenchmarkResult,
+    benchmark_result,
+)
+from spectral_transpiler.benchmarks.reports import (
+    benchmark_report_filename,
+    run_and_save_benchmark_report,
+    save_benchmark_report,
+)
+from spectral_transpiler.benchmarks.runner import (
     BenchmarkCase,
     BenchmarkComparison,
     default_benchmark_cases,
     run_benchmark_case,
     run_benchmarks,
-)
-from ucc.benchmarks.metrics import BenchmarkResult, benchmark_result
-from ucc.benchmarks.reports import (
-    benchmark_report_filename,
-    run_and_save_benchmark_report,
-    save_benchmark_report,
+    run_benchmarks_with_ibm_backend,
 )
 
 __all__ = [
-    "IBMBackendSnapshot",
-    "BenchmarkResult",
     "BenchmarkCase",
     "BenchmarkComparison",
+    "BenchmarkResult",
+    "IBMBackendSnapshot",
     "backend_snapshot",
-    "benchmark_result",
     "benchmark_report_filename",
+    "benchmark_result",
     "default_benchmark_cases",
     "draper_adder_benchmark",
     "efficient_su2_benchmark",
@@ -52,5 +56,6 @@ __all__ = [
     "run_and_save_benchmark_report",
     "run_benchmark_case",
     "run_benchmarks",
+    "run_benchmarks_with_ibm_backend",
     "save_benchmark_report",
 ]

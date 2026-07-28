@@ -4,13 +4,13 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from ucc.benchmarks.metrics import BenchmarkResult
-from ucc.benchmarks.reports import (
+from spectral_transpiler.benchmarks.metrics import BenchmarkResult
+from spectral_transpiler.benchmarks.reports import (
     benchmark_report_filename,
     run_and_save_benchmark_report,
     save_benchmark_report,
 )
-from ucc.benchmarks.runner import BenchmarkComparison
+from spectral_transpiler.benchmarks.runner import BenchmarkComparison
 
 
 def _comparison(name: str = "case") -> BenchmarkComparison:
@@ -75,7 +75,7 @@ def test_run_and_save_benchmark_report_writes_report(tmp_path, monkeypatch):
         return [comparison]
 
     monkeypatch.setattr(
-        "ucc.benchmarks.reports.run_benchmarks", fake_run_benchmarks
+        "spectral_transpiler.benchmarks.reports.run_benchmarks", fake_run_benchmarks
     )
 
     path = run_and_save_benchmark_report(

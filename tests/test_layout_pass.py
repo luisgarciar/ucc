@@ -5,8 +5,8 @@ from __future__ import annotations
 from qiskit import QuantumCircuit
 from qiskit.converters import circuit_to_dag
 
-from ucc.custom_passes.spectral.hardware.hardware_metric import HardwareMetric
-from ucc.custom_passes.spectral.layout.layout_pass import SpectralLayoutPass
+from spectral_transpiler.hardware.hardware_metric import HardwareMetric
+from spectral_transpiler.layout.layout_pass import SpectralLayoutPass
 
 
 def _metric(curve_order):

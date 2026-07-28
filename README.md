@@ -55,7 +55,7 @@ Metrics: native two-qubit gate count, SWAP count, circuit depth, estimated accum
 | qaoa-ring-3q | 31 | 94 | 7 | 27 |
 | draper-adder-2q | 41 | 79 | 11 | 26 |
 
-Full report: [`ucc/benchmark_results/2026-07-23T224629-ibm_fez.md`](ucc/benchmark_results/2026-07-23T224629-ibm_fez.md)
+Full report: [`benchmark_results/2026-07-23T224629-ibm_fez.md`](benchmark_results/2026-07-23T224629-ibm_fez.md)
 
 ---
 

@@ -37,7 +37,7 @@ def circuit_to_interaction_graph(circuit_or_dag) -> Adjacency:
         has no two-qubit interactions.
     """
 
-    qubits = list(getattr(circuit_or_dag, "qubits"))
+    qubits = list(circuit_or_dag.qubits)
     graph: Adjacency = {i: {} for i in range(len(qubits))}
 
     for node in _iter_op_nodes(circuit_or_dag):

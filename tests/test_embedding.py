@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-import pytest
 import numpy as np
-from ucc.custom_passes.spectral.hardware.embedding import (
+import pytest
+
+from spectral_transpiler.hardware.embedding import (
     adjacency_to_affinity,
     normalized_laplacian,
     spectral_coordinates,
 )
-
 
 # ---------------------------------------------------------------------------
 # Fixtures

@@ -1,9 +1,10 @@
 import warnings
+
+from qiskit.circuit import Measure, Parameter
+from qiskit.circuit.library import CXGate, IGate, PhaseGate, SXGate, UGate
 from qiskit.providers import BackendV2 as Backend
-from qiskit.transpiler import Target
 from qiskit.providers import Options
-from qiskit.circuit import Parameter, Measure
-from qiskit.circuit.library import PhaseGate, SXGate, UGate, CXGate, IGate
+from qiskit.transpiler import Target
 
 
 class Mybackend(Backend):
@@ -70,4 +71,3 @@ class Mybackend(Backend):
                     UserWarning,
                     stacklevel=2,
                 )
-        return None  # Currently not implemented

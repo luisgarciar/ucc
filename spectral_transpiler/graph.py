@@ -7,7 +7,6 @@ deterministic, undirected adjacency mapping.
 from collections.abc import Iterable
 from typing import Protocol, TypeAlias
 
-
 QubitIndex: TypeAlias = int
 Adjacency: TypeAlias = dict[QubitIndex, dict[QubitIndex, float]]
 

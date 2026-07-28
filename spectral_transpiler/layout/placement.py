@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TypeAlias
 
-from ucc.custom_passes.spectral.hardware.hardware_metric import HardwareMetric
+from spectral_transpiler.hardware.hardware_metric import HardwareMetric
 
 QubitIndex: TypeAlias = int
 Placement: TypeAlias = dict[QubitIndex, QubitIndex]

@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 from qiskit.circuit.library import (
+    QFT,
     DraperQFTAdder,
     EfficientSU2,
     QAOAAnsatz,
-    QFT,
     RealAmplitudes,
 )
 from qiskit.circuit.random import random_circuit

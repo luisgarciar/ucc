@@ -6,8 +6,8 @@ from qiskit import QuantumCircuit
 from qiskit.circuit.random import random_circuit
 from qiskit.quantum_info import Statevector
 
-from ucc.custom_passes.spectral.hardware.hardware_metric import HardwareMetric
-from ucc.custom_passes.spectral.routing.router import route
+from spectral_transpiler.hardware.hardware_metric import HardwareMetric
+from spectral_transpiler.routing.router import route
 
 
 def _metric():

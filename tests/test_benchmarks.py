@@ -6,11 +6,11 @@ from qiskit import QuantumCircuit
 from qiskit.circuit import Parameter
 from qiskit.providers.fake_provider import GenericBackendV2
 
-from ucc.benchmarks.backends import (
+from spectral_transpiler.benchmarks.backends import (
     backend_snapshot,
     hardware_metric_from_backend,
 )
-from ucc.benchmarks.circuits import (
+from spectral_transpiler.benchmarks.circuits import (
     draper_adder_benchmark,
     efficient_su2_benchmark,
     qaoa_ring_benchmark,
@@ -18,8 +18,11 @@ from ucc.benchmarks.circuits import (
     random_benchmark_circuit,
     real_amplitudes_benchmark,
 )
-from ucc.benchmarks.metrics import benchmark_result
-from ucc.benchmarks.runner import run_benchmarks
+from spectral_transpiler.benchmarks.metrics import benchmark_result
+from spectral_transpiler.benchmarks.runner import (
+    run_benchmarks,
+    run_benchmarks_with_ibm_backend,
+)
 
 
 def test_random_benchmark_circuit_returns_circuit():
@@ -103,3 +106,60 @@ def test_run_benchmarks_compares_baseline_and_spectral_pipelines():
     assert all(result.backend_name == backend.name for result in results)
     assert all(result.baseline.depth_after >= 0 for result in results)
     assert all(result.spectral.depth_after >= 0 for result in results)
+
+
+def test_run_benchmarks_with_ibm_backend_loads_backend_and_runs(monkeypatch):
+    captured = {}
+    service = object()
+    backend = type("Backend", (), {"name": "ibm_fez", "num_qubits": 156})()
+    metric = object()
+
+    def fake_load_runtime_service(*, channel, instance, token):
+        captured["runtime_kwargs"] = (channel, instance, token)
+        return service
+
+    def fake_load_ibm_backend(backend_name, runtime_service):
+        captured["backend_lookup"] = (backend_name, runtime_service)
+        return backend
+
+    def fake_backend_snapshot(runtime_backend):
+        captured["snapshot_backend"] = runtime_backend
+        return type("Snapshot", (), {"hardware_metric": metric})()
+
+    def fake_run_benchmarks(*, cases, hardware_metric, backend):
+        captured["run_kwargs"] = (cases, hardware_metric, backend)
+        return ["done"]
+
+    monkeypatch.setattr(
+        "spectral_transpiler.benchmarks.runner.load_runtime_service",
+        fake_load_runtime_service,
+    )
+    monkeypatch.setattr(
+        "spectral_transpiler.benchmarks.runner.load_ibm_backend",
+        fake_load_ibm_backend,
+    )
+    monkeypatch.setattr(
+        "spectral_transpiler.benchmarks.runner.backend_snapshot",
+        fake_backend_snapshot,
+    )
+    monkeypatch.setattr(
+        "spectral_transpiler.benchmarks.runner.run_benchmarks",
+        fake_run_benchmarks,
+    )
+
+    result = run_benchmarks_with_ibm_backend(
+        "ibm_fez",
+        channel="ibm_quantum_platform",
+        instance="hub/group/project",
+        token="token",
+    )
+
+    assert result == ["done"]
+    assert captured["runtime_kwargs"] == (
+        "ibm_quantum_platform",
+        "hub/group/project",
+        "token",
+    )
+    assert captured["backend_lookup"] == ("ibm_fez", service)
+    assert captured["snapshot_backend"] is backend
+    assert captured["run_kwargs"] == (None, metric, backend)

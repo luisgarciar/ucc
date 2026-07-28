@@ -4,8 +4,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from pytest import fixture, mark, raises, approx
-from ucc.custom_passes.spectral.graph import coupling_to_undirected_adjacency
+from pytest import approx, fixture, mark, raises
+
+from spectral_transpiler.graph import coupling_to_undirected_adjacency
 
 
 @dataclass(frozen=True)

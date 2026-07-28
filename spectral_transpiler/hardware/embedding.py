@@ -1,7 +1,7 @@
 """Graph Laplacian construction and spectral coordinate embedding.
 
 The functions here operate on the undirected weighted adjacency mapping
-produced by ``ucc.custom_passes.spectral.graph``.
+produced by ``spectral_transpiler.graph``.
 """
 
 from __future__ import annotations

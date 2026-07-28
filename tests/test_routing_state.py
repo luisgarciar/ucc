@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from ucc.custom_passes.spectral.routing.routing_state import RoutingState
+from spectral_transpiler.routing.routing_state import RoutingState
 
 
 def test_state_builds_inverse_maps():

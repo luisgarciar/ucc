@@ -2,15 +2,14 @@
 
 from __future__ import annotations
 
-import pytest
 import numpy as np
+import pytest
 
-from ucc.custom_passes.spectral.hardware.hardware_metric import HardwareMetric
-from ucc.custom_passes.spectral.hardware.distances import (
+from spectral_transpiler.hardware.distances import (
     hop_distance_matrix,
     weighted_distance_matrix,
 )
-
+from spectral_transpiler.hardware.hardware_metric import HardwareMetric
 
 # ---------------------------------------------------------------------------
 # Fake coupling map (no Qiskit dependency)
@@ -65,7 +64,7 @@ def test_hop_distances_shape():
 def test_hop_distances_match_standalone_function():
     metric = HardwareMetric.from_coupling_map(LINE4_MAP)
     # Build the same adjacency independently
-    from ucc.custom_passes.spectral.graph import (
+    from spectral_transpiler.graph import (
         coupling_to_undirected_adjacency,
     )
 
@@ -76,7 +75,7 @@ def test_hop_distances_match_standalone_function():
 
 def test_weighted_distances_match_standalone_function():
     metric = HardwareMetric.from_coupling_map(LINE4_MAP)
-    from ucc.custom_passes.spectral.graph import (
+    from spectral_transpiler.graph import (
         coupling_to_undirected_adjacency,
     )
 

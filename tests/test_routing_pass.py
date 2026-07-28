@@ -6,8 +6,8 @@ from qiskit import QuantumCircuit
 from qiskit.converters import circuit_to_dag, dag_to_circuit
 from qiskit.quantum_info import Statevector
 
-from ucc.custom_passes.spectral.hardware.hardware_metric import HardwareMetric
-from ucc.custom_passes.spectral.routing.routing_pass import SpectralRoutingPass
+from spectral_transpiler.hardware.hardware_metric import HardwareMetric
+from spectral_transpiler.routing.routing_pass import SpectralRoutingPass
 
 
 def _metric():

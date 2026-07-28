@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 import pytest
-from ucc.custom_passes.spectral.hardware.distances import (
+
+from spectral_transpiler.hardware.distances import (
     hop_distance_matrix,
     weighted_distance_matrix,
 )
-
 
 # ---------------------------------------------------------------------------
 # Fixtures

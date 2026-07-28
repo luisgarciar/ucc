@@ -30,7 +30,7 @@ class RoutingState:
         *,
         reference_layout: dict[int, int] | None = None,
         front_layer: list[tuple[int, int]] | None = None,
-    ) -> "RoutingState":
+    ) -> RoutingState:
         """Create a routing state from an initial layout and optional front layer."""
         return cls(
             logical_to_physical=dict(initial_layout),

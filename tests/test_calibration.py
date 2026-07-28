@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-from types import SimpleNamespace
 from math import log
-from pytest import mark, approx, raises
+from types import SimpleNamespace
 
-from ucc.custom_passes.spectral.calibration import (
+from pytest import approx, mark, raises
+
+from spectral_transpiler.calibration import (
     EdgeCalibration,
     calibration_from_properties,
     combined_edge_cost,

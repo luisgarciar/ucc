@@ -4,18 +4,18 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from ucc.custom_passes.spectral.calibration import calibration_from_properties
-from ucc.custom_passes.spectral.graph import coupling_to_undirected_adjacency
-from ucc.custom_passes.spectral.hardware.curves import (
+from spectral_transpiler.calibration import calibration_from_properties
+from spectral_transpiler.graph import coupling_to_undirected_adjacency
+from spectral_transpiler.hardware.curves import (
     hilbert_order,
     morton_order,
     to_integer_grid,
 )
-from ucc.custom_passes.spectral.hardware.distances import (
+from spectral_transpiler.hardware.distances import (
     hop_distance_matrix,
     weighted_distance_matrix,
 )
-from ucc.custom_passes.spectral.hardware.embedding import spectral_coordinates
+from spectral_transpiler.hardware.embedding import spectral_coordinates
 
 
 @dataclass(frozen=True, slots=True)
@@ -42,7 +42,7 @@ class HardwareMetric:
         duration_weight: float = 1.0,
         duration_scale: float | None = None,
         clamp_error: bool = False,
-    ) -> "HardwareMetric":
+    ) -> HardwareMetric:
         """Build the complete hardware metric from a coupling map.
 
         Args:

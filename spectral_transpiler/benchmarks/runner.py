@@ -2,13 +2,20 @@
 
 from __future__ import annotations
 
+import argparse
+from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from time import perf_counter
-from typing import Callable
 
 from qiskit import QuantumCircuit
+from qiskit.transpiler import CouplingMap
 
-from ucc.benchmarks.circuits import (
+from spectral_transpiler.benchmarks.backends import (
+    backend_snapshot,
+    load_ibm_backend,
+    load_runtime_service,
+)
+from spectral_transpiler.benchmarks.circuits import (
     draper_adder_benchmark,
     efficient_su2_benchmark,
     qaoa_ring_benchmark,
@@ -16,9 +23,12 @@ from ucc.benchmarks.circuits import (
     random_benchmark_circuit,
     real_amplitudes_benchmark,
 )
-from ucc.benchmarks.metrics import BenchmarkResult, benchmark_result
-from ucc.custom_passes.spectral.hardware.hardware_metric import HardwareMetric
-from ucc.custom_passes.spectral.pipeline.passes import (
+from spectral_transpiler.benchmarks.metrics import (
+    BenchmarkResult,
+    benchmark_result,
+)
+from spectral_transpiler.hardware.hardware_metric import HardwareMetric
+from spectral_transpiler.pipeline.passes import (
     build_baseline_pass_manager,
     build_spectral_pass_manager,
 )
@@ -212,3 +222,137 @@ def run_benchmarks(
             )
         )
     return results
+
+
+def run_benchmarks_with_ibm_backend(
+    backend_name: str,
+    cases: tuple[BenchmarkCase, ...] | None = None,
+    *,
+    channel: str = "ibm_quantum_platform",
+    instance: str | None = None,
+    token: str | None = None,
+    service=None,
+) -> list[BenchmarkComparison]:
+    """Run the benchmark suite against a real IBM Runtime backend.
+
+    Args:
+        backend_name: Target IBM backend name, such as ``"ibm_fez"``.
+        cases: Optional benchmark cases. Defaults to
+            :func:`default_benchmark_cases`.
+        channel: IBM Runtime channel name.
+        instance: Optional IBM hub/group/project instance.
+        token: Optional IBM API token.
+        service: Optional pre-authenticated runtime service. When omitted,
+            credentials are loaded using ``channel``/``instance``/``token``.
+
+    Returns:
+        Benchmark comparisons between baseline and spectral pipelines.
+    """
+    runtime_service = service or load_runtime_service(
+        channel=channel,
+        instance=instance,
+        token=token,
+    )
+    backend = load_ibm_backend(backend_name, runtime_service)
+    snapshot = backend_snapshot(backend)
+    return run_benchmarks(
+        cases=cases,
+        hardware_metric=snapshot.hardware_metric,
+        backend=backend,
+    )
+
+
+def _build_parser() -> argparse.ArgumentParser:
+    """Build an argument parser for running benchmark reports as a script."""
+    parser = argparse.ArgumentParser(
+        description=(
+            "Run spectral transpiler benchmarks and write a markdown report."
+        )
+    )
+    parser.add_argument(
+        "--backend-name",
+        type=str,
+        default=None,
+        help="IBM Runtime backend name (for example: ibm_fez).",
+    )
+    parser.add_argument(
+        "--channel",
+        type=str,
+        default="ibm_quantum_platform",
+        help="IBM Runtime channel name.",
+    )
+    parser.add_argument(
+        "--instance",
+        type=str,
+        default=None,
+        help="Optional IBM Runtime hub/group/project instance.",
+    )
+    parser.add_argument(
+        "--token",
+        type=str,
+        default=None,
+        help="Optional IBM Runtime API token.",
+    )
+    parser.add_argument(
+        "--local-qubits",
+        type=int,
+        default=5,
+        help=(
+            "Qubit count for local synthetic topology when --backend-name "
+            "is not provided."
+        ),
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=str,
+        default="benchmark_results",
+        help="Directory where the markdown benchmark report is saved.",
+    )
+    parser.add_argument(
+        "--source",
+        type=str,
+        default=None,
+        help="Optional source label written in the report header.",
+    )
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Run benchmarks from the command line and save a report."""
+    from spectral_transpiler.benchmarks.reports import (
+        run_and_save_benchmark_report,
+    )
+
+    args = _build_parser().parse_args(argv)
+
+    backend = None
+    if args.backend_name:
+        service = load_runtime_service(
+            channel=args.channel,
+            instance=args.instance,
+            token=args.token,
+        )
+        backend = load_ibm_backend(args.backend_name, service)
+        hardware_metric = backend_snapshot(backend).hardware_metric
+        source = args.source or "IBM Runtime"
+    else:
+        if args.local_qubits < 2:
+            raise ValueError("--local-qubits must be at least 2.")
+        coupling_map = CouplingMap.from_line(
+            args.local_qubits, bidirectional=True
+        )
+        hardware_metric = HardwareMetric.from_coupling_map(coupling_map)
+        source = args.source or "local-synthetic"
+
+    report_path = run_and_save_benchmark_report(
+        output_dir=args.output_dir,
+        source=source,
+        hardware_metric=hardware_metric,
+        backend=backend,
+    )
+    print(report_path)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

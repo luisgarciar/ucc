@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from qiskit.transpiler import PassManager, generate_preset_pass_manager
 
-from ucc.custom_passes.spectral.hardware.hardware_metric import HardwareMetric
-from ucc.custom_passes.spectral.layout.layout_pass import SpectralLayoutPass
-from ucc.custom_passes.spectral.routing.routing_pass import SpectralRoutingPass
-from ucc.custom_passes.spectral.routing.swap_scoring import (
+from spectral_transpiler.hardware.hardware_metric import HardwareMetric
+from spectral_transpiler.layout.layout_pass import SpectralLayoutPass
+from spectral_transpiler.routing.routing_pass import SpectralRoutingPass
+from spectral_transpiler.routing.swap_scoring import (
     DEFAULT_SPECTRAL_WEIGHT,
 )
 

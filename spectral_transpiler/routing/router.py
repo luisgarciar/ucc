@@ -7,9 +7,9 @@ from collections import deque
 from qiskit import QuantumCircuit
 from qiskit.transpiler.layout import Layout
 
-from ucc.custom_passes.spectral.hardware.hardware_metric import HardwareMetric
-from ucc.custom_passes.spectral.routing.routing_state import RoutingState
-from ucc.custom_passes.spectral.routing.swap_scoring import (
+from spectral_transpiler.hardware.hardware_metric import HardwareMetric
+from spectral_transpiler.routing.routing_state import RoutingState
+from spectral_transpiler.routing.swap_scoring import (
     DEFAULT_SPECTRAL_WEIGHT,
     spectral_tiebreak_score,
 )

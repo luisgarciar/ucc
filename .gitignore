@@ -11,3 +11,6 @@ wheels/
 
 # IDE settings
 .idea
+
+# environment variables
+.env

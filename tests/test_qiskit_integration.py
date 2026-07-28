@@ -1,7 +1,8 @@
 """Optional integration test against an installed Qiskit SDK."""
 
 from qiskit.transpiler import CouplingMap
-from ucc.custom_passes.spectral.graph import coupling_to_undirected_adjacency
+
+from spectral_transpiler.graph import coupling_to_undirected_adjacency
 
 
 def test_real_qiskit_coupling_map():

@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 import numpy as np
-from ucc.custom_passes.spectral.hardware.curves import (
-    to_integer_grid,
+
+from spectral_transpiler.hardware.curves import (
     hilbert_order,
     morton_order,
+    to_integer_grid,
 )
-
 
 # ---------------------------------------------------------------------------
 # to_integer_grid

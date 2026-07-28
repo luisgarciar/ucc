@@ -5,7 +5,10 @@ from __future__ import annotations
 from datetime import datetime
 from pathlib import Path
 
-from ucc.benchmarks.runner import BenchmarkComparison, run_benchmarks
+from spectral_transpiler.benchmarks.runner import (
+    BenchmarkComparison,
+    run_benchmarks,
+)
 
 
 def _render_report(
@@ -31,13 +34,7 @@ def _render_report(
     )
     for result in results:
         lines.append(
-            "| {name} | {baseline_depth} | {spectral_depth} | {baseline_two_qubit} | {spectral_two_qubit} |".format(
-                name=result.name,
-                baseline_depth=result.baseline.depth_after,
-                spectral_depth=result.spectral.depth_after,
-                baseline_two_qubit=result.baseline.two_qubit_after,
-                spectral_two_qubit=result.spectral.two_qubit_after,
-            )
+            f"| {result.name} | {result.baseline.depth_after} | {result.spectral.depth_after} | {result.baseline.two_qubit_after} | {result.spectral.two_qubit_after} |"
         )
     return "\n".join(lines) + "\n"
 

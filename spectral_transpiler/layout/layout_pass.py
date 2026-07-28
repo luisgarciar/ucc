@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-from qiskit.transpiler.layout import Layout
 from qiskit.transpiler.basepasses import AnalysisPass
+from qiskit.transpiler.layout import Layout
 
-from ucc.custom_passes.spectral.hardware.hardware_metric import HardwareMetric
-from ucc.custom_passes.spectral.layout.logical_graph import (
+from spectral_transpiler.hardware.hardware_metric import HardwareMetric
+from spectral_transpiler.layout.logical_graph import (
     circuit_to_interaction_graph,
 )
-from ucc.custom_passes.spectral.layout.placement import spectral_placement
+from spectral_transpiler.layout.placement import spectral_placement
 
 
 class SpectralLayoutPass(AnalysisPass):

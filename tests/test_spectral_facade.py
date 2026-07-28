@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from ucc.custom_passes.spectral import (
+from spectral_transpiler import (
     HardwareMetric,
     SpectralLayoutPass,
     SpectralRoutingPass,
