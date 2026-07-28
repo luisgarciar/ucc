@@ -1,0 +1,39 @@
+[project]
+name = "spectral-transpiler"
+version = "0.1.0"
+description = "Transpiler passes based on spectral embeddings"
+readme = "README.md"
+author = "Luis Garcia Ramos"
+requires-python = ">=3.13"
+dependencies = [
+    "cirq-core>=1.4.1,<2.0.0",
+    "hilbertcurve>=2.0.5",
+    "ply>=3.11,<4.0.0",
+    "pymorton>=1.0.5",
+    "pytket>=1.40.0,<3.0.0",
+    "qbraid>=0.9.3,<1.0.0",
+    "qiskit>=1.4.2,<3.0.0",
+    "qiskit-ibm-runtime>=0.48.0",
+    "qiskit-qasm3-import>=0.5.1,<1.0.0",
+    "quimb==1.14.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=6.0",
+    "pytest-cov>=2.10",
+    "ruff>=0.9.4",
+    "pre-commit>=4.1.0",
+    "bqskit>=1.2.0,<2.0.0",
+]
+
+
+[tool.ruff]
+line-length = 79
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
