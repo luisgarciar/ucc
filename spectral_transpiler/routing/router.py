@@ -106,6 +106,22 @@ def _candidate_swaps(
     return sorted(candidates)
 
 
+def _progress_path_swaps(
+    adjacency: dict[int, dict[int, float]],
+    physical_a: int,
+    physical_b: int,
+) -> list[tuple[int, int]]:
+    """Return SWAPs that move either endpoint along a shortest path."""
+    path = _shortest_path(adjacency, physical_a, physical_b)
+    if len(path) < 2:
+        return []
+    candidates = {
+        tuple(sorted((path[0], path[1]))),
+        tuple(sorted((path[-2], path[-1]))),
+    }
+    return sorted(candidates)
+
+
 def _append_instruction(
     routed: QuantumCircuit,
     state: RoutingState,
@@ -179,18 +195,20 @@ def route(
         state.front_layer = front_layer
 
         while hardware_metric.hop_distances[physical_a][physical_b] > 1:
+            current_hop = hardware_metric.hop_distances[physical_a][physical_b]
             candidates = _candidate_swaps(
                 metric=hardware_metric,
                 physical_a=physical_a,
                 physical_b=physical_b,
             )
             if not candidates:
-                path = _shortest_path(
+                candidates = _progress_path_swaps(
                     hardware_metric.adjacency, physical_a, physical_b
                 )
-                candidates = [tuple(sorted((path[-2], path[-1])))]
+            if not candidates:
+                raise ValueError("hardware graph is disconnected")
 
-            swap_left, swap_right = min(
+            ranked_candidates = sorted(
                 candidates,
                 key=lambda swap: spectral_tiebreak_score(
                     state,
@@ -201,10 +219,40 @@ def route(
                     spectral_weight=spectral_weight,
                 ),
             )
+
+            swap_left, swap_right = ranked_candidates[0]
             routed.swap(swap_left, swap_right)
             state.swap(swap_left, swap_right)
-            physical_a = state.physical_of(logical_a)
-            physical_b = state.physical_of(logical_b)
+            next_physical_a = state.physical_of(logical_a)
+            next_physical_b = state.physical_of(logical_b)
+            next_hop = hardware_metric.hop_distances[next_physical_a][
+                next_physical_b
+            ]
+            if next_hop > current_hop:
+                # Revert and force progress along a shortest path to avoid cycles.
+                routed.swap(swap_left, swap_right)
+                state.swap(swap_left, swap_right)
+                progress_swaps = _progress_path_swaps(
+                    hardware_metric.adjacency, physical_a, physical_b
+                )
+                swap_left, swap_right = min(
+                    progress_swaps,
+                    key=lambda swap: spectral_tiebreak_score(
+                        state,
+                        hardware_metric,
+                        swap[0],
+                        swap[1],
+                        lookahead_depth=len(front_layer),
+                        spectral_weight=spectral_weight,
+                    ),
+                )
+                routed.swap(swap_left, swap_right)
+                state.swap(swap_left, swap_right)
+                next_physical_a = state.physical_of(logical_a)
+                next_physical_b = state.physical_of(logical_b)
+
+            physical_a = next_physical_a
+            physical_b = next_physical_b
 
         _append_instruction(routed, state, instruction, circuit)
         gate_index += 1

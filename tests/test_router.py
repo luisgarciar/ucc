@@ -5,6 +5,7 @@ from __future__ import annotations
 from qiskit import QuantumCircuit
 from qiskit.circuit.random import random_circuit
 from qiskit.quantum_info import Statevector
+from qiskit.transpiler import CouplingMap
 
 from spectral_transpiler.hardware.hardware_metric import HardwareMetric
 from spectral_transpiler.routing.router import route
@@ -109,6 +110,27 @@ def test_random_circuit_preserves_semantics():
     )
 
     routed, _ = route(circuit, _metric4(), {0: 0, 1: 1, 2: 2, 3: 3})
+
+    assert Statevector.from_instruction(circuit).equiv(
+        Statevector.from_instruction(routed)
+    )
+
+
+def test_random_five_qubit_circuit_routes_without_stalling():
+    circuit = random_circuit(
+        num_qubits=5,
+        depth=6,
+        max_operands=2,
+        measure=False,
+        conditional=False,
+        reset=False,
+        seed=321,
+    )
+    metric = HardwareMetric.from_coupling_map(
+        CouplingMap.from_line(5, bidirectional=True)
+    )
+
+    routed, _ = route(circuit, metric, {0: 0, 1: 1, 2: 2, 3: 3, 4: 4})
 
     assert Statevector.from_instruction(circuit).equiv(
         Statevector.from_instruction(routed)

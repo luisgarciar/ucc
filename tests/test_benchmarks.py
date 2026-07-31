@@ -20,6 +20,9 @@ from spectral_transpiler.benchmarks.circuits import (
 )
 from spectral_transpiler.benchmarks.metrics import benchmark_result
 from spectral_transpiler.benchmarks.runner import (
+    BenchmarkCase,
+    _fit_cases_to_local_qubits,
+    main,
     run_benchmarks,
     run_benchmarks_with_ibm_backend,
 )
@@ -163,3 +166,49 @@ def test_run_benchmarks_with_ibm_backend_loads_backend_and_runs(monkeypatch):
     assert captured["backend_lookup"] == ("ibm_fez", service)
     assert captured["snapshot_backend"] is backend
     assert captured["run_kwargs"] == (None, metric, backend)
+
+
+def test_fit_cases_to_local_qubits_filters_larger_circuits():
+    cases = (
+        BenchmarkCase("small", lambda: QuantumCircuit(2)),
+        BenchmarkCase("big", lambda: QuantumCircuit(5)),
+    )
+
+    filtered = _fit_cases_to_local_qubits(cases, 3)
+
+    assert tuple(case.name for case in filtered) == ("small",)
+
+
+def test_runner_main_local_mode_passes_filtered_cases(monkeypatch, tmp_path):
+    captured = {}
+
+    monkeypatch.setattr(
+        "spectral_transpiler.benchmarks.runner.default_benchmark_cases",
+        lambda: (
+            BenchmarkCase("small", lambda: QuantumCircuit(2)),
+            BenchmarkCase("big", lambda: QuantumCircuit(5)),
+        ),
+    )
+
+    def fake_run_and_save_benchmark_report(**kwargs):
+        captured.update(kwargs)
+        path = tmp_path / "report.md"
+        path.write_text("ok", encoding="utf-8")
+        return path
+
+    monkeypatch.setattr(
+        "spectral_transpiler.benchmarks.reports.run_and_save_benchmark_report",
+        fake_run_and_save_benchmark_report,
+    )
+
+    exit_code = main(
+        [
+            "--local-qubits",
+            "3",
+            "--output-dir",
+            str(tmp_path),
+        ]
+    )
+
+    assert exit_code == 0
+    assert tuple(case.name for case in captured["cases"]) == ("small",)

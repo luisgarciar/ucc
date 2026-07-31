@@ -317,6 +317,17 @@ def _build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _fit_cases_to_local_qubits(
+    cases: tuple[BenchmarkCase, ...], local_qubits: int
+) -> tuple[BenchmarkCase, ...]:
+    """Keep only benchmark cases that fit in the local synthetic topology."""
+    fitting_cases = []
+    for case in cases:
+        if case.build().num_qubits <= local_qubits:
+            fitting_cases.append(case)
+    return tuple(fitting_cases)
+
+
 def main(argv: list[str] | None = None) -> int:
     """Run benchmarks from the command line and save a report."""
     from spectral_transpiler.benchmarks.reports import (
@@ -326,6 +337,7 @@ def main(argv: list[str] | None = None) -> int:
     args = _build_parser().parse_args(argv)
 
     backend = None
+    cases = None
     if args.backend_name:
         service = load_runtime_service(
             channel=args.channel,
@@ -343,12 +355,20 @@ def main(argv: list[str] | None = None) -> int:
         )
         hardware_metric = HardwareMetric.from_coupling_map(coupling_map)
         source = args.source or "local-synthetic"
+        cases = _fit_cases_to_local_qubits(
+            default_benchmark_cases(), args.local_qubits
+        )
+        if not cases:
+            raise ValueError(
+                "No default benchmark cases fit within --local-qubits."
+            )
 
     report_path = run_and_save_benchmark_report(
         output_dir=args.output_dir,
         source=source,
         hardware_metric=hardware_metric,
         backend=backend,
+        cases=cases,
     )
     print(report_path)
     return 0
